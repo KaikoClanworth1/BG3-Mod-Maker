@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <RootNamespace>ModMaker</RootNamespace>
+    <AssemblyName>BG3ModMaker</AssemblyName>
+    <LSLibDir>..\..\third_party\ExportTool\Packed</LSLibDir>
+    <!-- A desktop tool beside a running game: keep memory low rather than throughput high. -->
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <RetainVMGarbageCollection>false</RetainVMGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <!-- A Windows-only tool: the "only supported on Windows" notes say nothing new. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <Version>1.0.0</Version>
+    <Authors>Kaiko</Authors>
+    <Product>BG3 Mod Maker</Product>
+    <!-- Only English texts are shipped (the other languages' resource folders are dead weight). -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- The published app: compiled ahead of time so it starts quickly, without debug files. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <!-- LSLib's own files are shipped as they come (not compiled ahead of time). -->
+  <ItemGroup>
+    <LSLibFile Include="$(LSLibDir)\*.dll" />
+    <PublishReadyToRunExclude Include="@(LSLibFile->'%(Filename)%(Extension)')" />
+  </ItemGroup>
+
+  <!-- Give memory back to Windows sooner: the tool often runs beside the game. -->
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <!-- LSLib (Norbyte) is consumed as prebuilt binaries from the official ExportTool release. -->
+  <ItemGroup>
+    <Reference Include="LSLib">
+      <HintPath>$(LSLibDir)\LSLib.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenTK.Mathematics">
+      <HintPath>$(LSLibDir)\OpenTK.Mathematics.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpGLTF.Core">
+      <HintPath>$(LSLibDir)\SharpGLTF.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpGLTF.Toolkit">
+      <HintPath>$(LSLibDir)\SharpGLTF.Toolkit.dll</HintPath>
+    </Reference>
+    <None Include="$(LSLibDir)\*.dll" Exclude="$(LSLibDir)\ConverterApp.dll;$(LSLibDir)\LSLib.dll;$(LSLibDir)\OpenTK.Mathematics.dll;$(LSLibDir)\SharpGLTF.Core.dll;$(LSLibDir)\SharpGLTF.Toolkit.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- Blender add-on ships next to the executable so the app can hand it to Blender. -->
+  <ItemGroup>
+    <None Include="..\..\blender_addon\**\*.py" Link="blender_addon\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BCnEncoder.Net" Version="2.2.1" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+# built things
+out/
+bin/
+obj/
+node_modules/
+src/ModMaker.Server/wwwroot/
+__pycache__/
+*.pyc
+*.user
+.vs/
+# fetched by get-dependencies.ps1
+third_party/ExportTool/
