@@ -170,6 +170,21 @@ The setup program also runs without questions, for scripting:
 
 ---
 
+## Support the project
+
+BG3 Mod Maker and every update are free and stay free. Supporting is optional and unlocks nothing: everyone gets the
+same app.
+
+If you'd like to help anyway:
+
+- **Patreon:** https://www.patreon.com/c/KaikoClanworth
+- **Ko-fi:** https://ko-fi.com/kaikoclanworth
+- **PayPal:** https://www.paypal.com/donate/?hosted_button_id=MS4C2WC38N3W2
+
+The app has the same links under **About** (bottom left).
+
+---
+
 ## Credits
 
 **BG3 Mod Maker is by Kaiko.**

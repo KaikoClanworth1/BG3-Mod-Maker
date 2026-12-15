@@ -453,3 +453,6 @@ details summary { cursor: pointer; color: var(--muted); }
 .modal.about h2 { margin-top: 16px; }
 .modal.about .about-by { font-size: 17px; margin: 2px 0 10px; }
 .modal.about .plain-list li { padding: 3px 0; }
+
+.support-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+.support-links a.btn { text-decoration: none; }

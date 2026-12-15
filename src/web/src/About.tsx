@@ -67,6 +67,22 @@ export function AboutDialog(props: { onClose: () => void }) {
             <strong>Microsoft WebView2</strong>, which shows the app window
           </li>
         </ul>
+        <h2>Support the project</h2>
+        <p className="muted">
+          BG3 Mod Maker and every update are free and stay free. Supporting is optional and unlocks nothing: everyone gets the
+          same app.
+        </p>
+        <p className="support-links">
+          <a className="btn" href="https://www.patreon.com/c/KaikoClanworth" target="_blank" rel="noreferrer">
+            Patreon
+          </a>
+          <a className="btn" href="https://ko-fi.com/kaikoclanworth" target="_blank" rel="noreferrer">
+            Ko-fi
+          </a>
+          <a className="btn" href="https://www.paypal.com/donate/?hosted_button_id=MS4C2WC38N3W2" target="_blank" rel="noreferrer">
+            PayPal
+          </a>
+        </p>
         <h2>Good to know</h2>
         <p className="muted">
           Parts marked <Experimental /> are still being tried out and may not work in every game. This is a fan-made tool. It is
