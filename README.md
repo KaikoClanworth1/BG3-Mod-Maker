@@ -186,5 +186,7 @@ It stands on other people's work:
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for their licences.
 
+BG3 Mod Maker's own code is under the [MIT licence](LICENSE).
+
 Baldur's Gate 3 and everything in it belong to Larian Studios and Wizards of the Coast. This project ships none of
 the game's files; it reads them from your own installed copy.
