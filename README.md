@@ -11,6 +11,8 @@ spells, feats and dyes, then press one button to build the mod, install it and s
 >
 > A fan-made tool. Not made, endorsed or supported by Larian Studios or Wizards of the Coast.
 
+**Also on Nexus Mods:** https://www.nexusmods.com/baldursgate3/mods/28533
+
 ---
 
 ## Install
